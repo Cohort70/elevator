@@ -3,6 +3,7 @@ package ait.elevator.task;
 import ait.elevator.model.Elevator;
 
 public class Truck implements Runnable {
+    private static final Object monitor = new Object();
     private int nRaces;
     private int capacity;
     private Elevator elevator;
@@ -16,7 +17,9 @@ public class Truck implements Runnable {
     @Override
     public void run() {
         for (int i = 0; i < nRaces; i++) {
-            elevator.add(capacity);
+            synchronized (monitor) {
+                elevator.add(capacity);
+            }
         }
     }
 }
