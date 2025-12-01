@@ -2,6 +2,8 @@ package ait.elevator;
 
 import ait.elevator.model.Elevator;
 import ait.elevator.task.Truck;
+import ait.elevator.task.Truck1;
+import ait.elevator.task.Truck2;
 
 public class ElevatorAppl {
     private static final int N_TRUCK = 10_000;
@@ -9,19 +11,17 @@ public class ElevatorAppl {
     private static final int CAPACITY = 20;
 
     public static void main(String[] args) throws InterruptedException {
-        Elevator elevator = new Elevator("V. I. Lenin");
-        Truck[] trucks = new Truck[N_TRUCK];
-        for (int i = 0; i < trucks.length; i++) {
-            trucks[i] = new Truck(N_RACES, CAPACITY, elevator);
-        }
-        Thread[] threads = new Thread[trucks.length];
+        Elevator elevator1 = new Elevator("V. I. Lenin");
+        Elevator elevator2 = new Elevator("I. V. Stalin");
+        Thread[] threads = new Thread[N_TRUCK];
         for (int i = 0; i < threads.length; i++) {
-            threads[i] = new Thread(trucks[i]);
+            threads[i] = new Thread(new Truck(N_RACES, CAPACITY, elevator1, elevator2));
             threads[i].start();
         }
-        for (Thread thread : threads) {
-            thread.join();
+        for (int i = 0; i < threads.length; i++) {
+            threads[i].join();
         }
-        System.out.println("Elevator " + elevator.getName() + " has " + elevator.getCurrentVolume());
+        System.out.println("Elevator " + elevator1.getName() + " has " + elevator1.getCurrentVolume());
+        System.out.println("Elevator " + elevator2.getName() + " has " + elevator2.getCurrentVolume());
     }
 }
